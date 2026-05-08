@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--
+        Name: Ryan Sastradi
+        Course: MIS 3371
+        Homework 4
+        Description: Patient Registration Form with Fetch API, iframe, cookies, and local storage
+    -->
+
+    <meta charset="UTF-8">
+    <title>NovaCare Medical - Patient Registration</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        function displayDate() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById("todayDate").innerHTML =
+                today.toLocaleDateString('en-US', options);
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- HEADER SECTION -->
+    <div id="header">
+        <img src="logo.png" alt="Company Logo" width="100">
+        <h1>NovaCare Medical</h1>
+        <p id="welcomeMessage">Welcome New User</p>
+        <p>Today is: <span id="todayDate"></span></p>
+    </div>
+
+    <hr>
+
+    <!-- MAIN FORM SECTION -->
+    <div id="main">
+
+        <h2>Patient Registration Form</h2>
+
+        <form action="thankyou.html" onsubmit="return finalSubmitCheck()">
+
+            <table>
+
+                <!-- NAME ROW -->
+                <tr>
+                    <td>First Name:</td>
+                    <td>
+                        <input type="text" id="firstName" name="firstName" maxlength="30" required
+                        pattern="[A-Za-z'-]{1,30}"
+                        title="Enter 1 to 30 characters. Letters, apostrophes, and dashes only."
+                        oninput="validateFirstName()" onblur="validateFirstName()">
+                        <span id="firstNameError" class="error"></span>
+                    </td>
+
+                    <td>Middle Initial:</td>
+                    <td>
+                        <input type="text" name="middleInitial" maxlength="1"
+                        pattern="[A-Za-z]?"
+                        title="Enter one letter only. Leave blank if none.">
+                    </td>
+
+                    <td>Last Name:</td>
+                    <td>
+                        <input type="text" id="lastName" name="lastName" maxlength="30" required
+                        pattern="[A-Za-z'2-5\-]{1,30}"
+                        title="Enter 1 to 30 characters. Letters, apostrophes, numbers 2 to 5, and dashes only."
+                        oninput="validateLastName()" onblur="validateLastName()">
+                        <span id="lastNameError" class="error"></span>
+                    </td>
+                </tr>
+
+                <!-- DOB & SSN -->
+                <tr>
+                    <td>Date of Birth:</td>
+                    <td>
+                    <input type="date" id="dob" name="dob" required
+                    oninput="validateDOB()" onblur="validateDOB()">
+                    <span id="dobError" class="error"></span>
+                </td>
+
+                    <td>SSN:</td>
+                    <td><input type="password" name="ssn" maxlength="11" required></td>
+                </tr>
+
+                <!-- ADDRESS -->
+                <tr>
+                    <td>Address Line 1:</td>
+                    <td>
+                        <input type="text" name="address1" maxlength="30" required
+                        title="Required. 2 to 30 characters.">
+                    </td>
+
+                    <td>Address Line 2:</td>
+                    <td>
+                        <input type="text" name="address2" maxlength="30"
+                        title="Optional. 2 to 30 characters.">
+                    </td>
+                </tr>
+
+                <!-- CITY STATE ZIP -->
+                <tr>
+                    <td>City:</td>
+                    <td>
+                        <input type="text" name="city" maxlength="30" required
+                        pattern="[A-Za-z ]{2,30}"
+                        title="City must be 2 to 30 letters.">
+                    </td>
+
+                    <td>State:</td>
+                    <td>
+                        <select name="state" required>
+                            <option value="">Select</option>
+                            <option>AL</option>
+                            <option>AK</option>
+                            <option>AZ</option>
+                            <option>AR</option>
+                            <option>CA</option>
+                            <option>CO</option>
+                            <option>CT</option>
+                            <option>DE</option>
+                            <option>DC</option>
+                            <option>FL</option>
+                            <option>GA</option>
+                            <option>HI</option>
+                            <option>ID</option>
+                            <option>IL</option>
+                            <option>IN</option>
+                            <option>IA</option>
+                            <option>KS</option>
+                            <option>KY</option>
+                            <option>LA</option>
+                            <option>ME</option>
+                            <option>MD</option>
+                            <option>MA</option>
+                            <option>MI</option>
+                            <option>MN</option>
+                            <option>MS</option>
+                            <option>MO</option>
+                            <option>MT</option>
+                            <option>NE</option>
+                            <option>NV</option>
+                            <option>NH</option>
+                            <option>NJ</option>
+                            <option>NM</option>
+                            <option>NY</option>
+                            <option>NC</option>
+                            <option>ND</option>
+                            <option>OH</option>
+                            <option>OK</option>
+                            <option>OR</option>
+                            <option>PA</option>
+                            <option>RI</option>
+                            <option>SC</option>
+                            <option>SD</option>
+                            <option>TN</option>
+                            <option>TX</option>
+                            <option>UT</option>
+                            <option>VT</option>
+                            <option>VA</option>
+                            <option>WA</option>
+                            <option>WV</option>
+                            <option>WI</option>
+                            <option>WY</option>
+                            <option>PR</option>
+                        </select>
+                    </td>
+
+                    <td>Zip Code:</td>
+                    <td>
+                        <input type="text" name="zip" required
+                        pattern="[0-9]{5}(-[0-9]{4})?"
+                        title="Enter 5-digit ZIP or ZIP+4 (example: 77002 or 77002-1234)">
+                    </td>
+                </tr>
+
+                <!-- EMAIL & PHONE -->
+                <tr>
+                    <td>Email:</td>
+                    <td>
+                        <input type="email" id="email" name="email" required
+                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                        title="Enter a valid email (example: name@domain.com)"
+                        oninput="validateEmail()" onblur="validateEmail()">
+                        <span id="emailError" class="error"></span>
+                    </td>
+
+                    <td>Phone:</td>
+                    <td>
+                        <input type="text" id="phone" name="phone" required
+                        pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                        title="Format: 000-000-0000"
+                        oninput="validatePhone()" onblur="validatePhone()">
+                        <span id="phoneError" class="error"></span>
+                    </td>
+                </tr>
+
+                <!-- TEXT AREA -->
+                <tr>
+                    <td>Symptoms:</td>
+                    <td colspan="5">
+                        <textarea name="symptoms" rows="3" cols="50"></textarea>
+                    </td>
+                </tr>
+
+                <!-- CHECKBOXES -->
+                <tr>
+                    <td>Medical History:</td>
+                    <td colspan="5">
+                        <input type="checkbox" name="history" value="diabetes"> Diabetes
+                        <input type="checkbox" name="history" value="asthma"> Asthma
+                        <input type="checkbox" name="history" value="heart"> Heart Disease
+                        <input type="checkbox" name="history" value="cancer"> Cancer
+                        <input type="checkbox" name="history" value="none"> None
+                    </td>
+                </tr>
+
+                <!-- RADIO BUTTONS -->
+                <tr>
+                    <td>Gender:</td>
+                    <td colspan="5">
+                        <input type="radio" name="gender" value="male" required> Male
+                        <input type="radio" name="gender" value="female"> Female
+                        <input type="radio" name="gender" value="other"> Other
+                    </td>
+                </tr>
+                <tr>
+                    <td>Vaccinated:</td>
+                     <td colspan="5">
+                        <input type="radio" name="vaccinated" value="yes" required> Yes
+                        <input type="radio" name="vaccinated" value="no"> No
+                    </td>
+                </tr>
+
+<tr>
+    <td>Insurance:</td>
+    <td colspan="5">
+        <input type="radio" name="insurance" value="yes" required> Yes
+        <input type="radio" name="insurance" value="no"> No
+    </td>
+</tr>    
+                <!-- SLIDER -->
+                <tr>
+                    <td>Health Rating (1-10):</td>
+                    <td colspan="5">
+                        <input type="range" id="healthRating" name="health" min="1" max="10" value="5" oninput="updateSliderValue()">
+                        <span id="sliderValue">5</span>
+                    </td>
+                </tr>
+
+                <!-- LOGIN -->
+                <tr>
+                    <td>User ID:</td>
+                    <td colspan="5">
+                        <input type="text" id="userid" name="userid" maxlength="30" required
+                        pattern="[A-Za-z][A-Za-z0-9_-]{4,29}"
+                        title="Enter 5 to 30 characters. Must start with a letter. Letters, numbers, underscore, and dash only. No spaces."
+                        oninput="validateUserId()" onblur="validateUserId()">
+                        <span id="userIdError" class="error"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Password:</td>
+                    <td colspan="5">
+                        <input type="password" id="password" name="password" maxlength="30" required
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9])(?!.*['\"]).{8,30}"
+                        title="8 to 30 characters. Must include uppercase, lowercase, number, and special character. Quotes not allowed."
+                        oninput="validatePassword()" onblur="validatePassword()">
+                        <span id="passwordError" class="error"></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Re-enter Password:</td>
+                    <td colspan="5">
+                        <input type="password" id="repassword" name="repassword" maxlength="30" required
+                        title="Re-enter the same password exactly."
+                        oninput="validateRepassword()" onblur="validateRepassword()">
+                        <span id="repasswordError" class="error"></span>
+                    </td>
+                </tr>
+
+                <!-- BUTTONS -->
+                <tr>
+                    <td colspan="6" align="center">
+                        <input type="reset" value="CLEAR AND START OVER">
+                        <button type="button" onclick="validateForm()">VALIDATE</button>
+                        <input type="submit" id="submitBtn" value="SUBMIT" style="display:none;">
+                    </td>
+                </tr>
+
+            </table>
+
+        </form>
+
+        <hr>
+
+<div id="reviewOutput">
+    <h3>Review Your Information</h3>
+    <p>Your submitted data will appear here.</p>
+</div>
+
+    <hr>
+
+<div id="iframeSection">
+    <h3>Helpful Patient Resources</h3>
+    <p>This iframe provides outside health-related reference content.</p>
+
+    <iframe 
+        src="https://www.cdc.gov/"
+        title="CDC Health Information"
+        width="600"
+        height="300">
+    </iframe>
+</div>
+
+<hr>
+
+    <!-- FOOTER -->
+    <div id="footer">
+        <p>Contact Us</p>
+        <p>PO Box 18881, Sugar Land TX 77496</p>
+        <a href="#">Social Media</a>
+    </div>
+
+    <!-- END OF PAGE COMMENT -->
+     <script src="script.js"></script>
+    <div id="chatBubble">
+        Need Help?
+    </div>
+</body>
+
+</html>
